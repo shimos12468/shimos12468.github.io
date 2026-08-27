@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahmoud Mohamed — Unity & VR Engineer</title>
+<meta name="description" content="Unity & VR engineer from Cairo. Four years, seven worlds built, four shipped. Scroll through the story — rendering, multiplayer, AI and VR that runs at 72 FPS.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 22%22%3E%3Ccircle cx=%2211%22 cy=%2211%22 r=%224%22 fill=%22%23ffb057%22/%3E%3Cellipse cx=%2211%22 cy=%2211%22 rx=%2210%22 ry=%224%22 fill=%22none%22 stroke=%22%23eef0f4%22 stroke-width=%221.2%22 transform=%22rotate(-24 11 11)%22/%3E%3C/svg%3E">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060a;--fg:#eef0f4;--mut:#8b919d;--line:rgba(238,240,244,.12);--accent:#ffb057;--acc-ink:#1a1206}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Space Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--fg)}
+::selection{background:var(--accent);color:var(--acc-ink)}
+@keyframes riseIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+</style>
+<script src="image-slot.js"></script>
+</helmet>
+<div data-screen-label="Story" style="position:relative">
+  <div ref="{{ canvasHost }}" style="position:fixed;inset:0;z-index:0"></div>
+  <div style="position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.5;mix-blend-mode:overlay;background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22/%3E%3CfeColorMatrix type=%22saturate%22 values=%220%22/%3E%3C/filter%3E%3Crect width=%22160%22 height=%22160%22 filter=%22url(%23n)%22 opacity=%220.35%22/%3E%3C/svg%3E')"></div>
+
+  <div style="position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em">
+    <a href="#ch0" style="display:flex;align-items:center;gap:10px;color:var(--fg)">
+      <svg width="22" height="22" viewBox="0 0 22 22" style="display:block"><circle cx="11" cy="11" r="3.6" fill="var(--accent)"></circle><ellipse cx="11" cy="11" rx="10" ry="4" fill="none" stroke="var(--fg)" stroke-width="1" transform="rotate(-24 11 11)" opacity="0.85"></ellipse></svg>
+      <span style="letter-spacing:.12em">MAHMOUD M.</span>
+    </a>
+    <div style="display:flex;gap:22px;align-items:center">
+      <span ref="{{ fpsRef }}" style="color:var(--mut);white-space:nowrap">-- FPS</span>
+      <a href="assets/Mahmoud-Mohamed-CV.pdf" target="_blank" style="border:1px solid var(--line);padding:7px 14px;border-radius:99px;color:var(--fg)" style-hover="border-color:var(--accent);color:var(--accent)">RESUME.PDF</a>
+    </div>
+  </div>
+  <div style="position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;color:var(--mut)">
+    <span ref="{{ chRef }}">CH.00 — BOOT</span>
+    <span ref="{{ pctRef }}">SCROLL 000%</span>
+  </div>
+  <div ref="{{ barRef }}" style="position:fixed;bottom:0;left:0;height:2px;background:var(--accent);width:0%;z-index:41"></div>
+  <div style="position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px">
+    <sc-for list="{{ dots }}" as="d" hint-placeholder-count="7">
+      <a href="{{ d.href }}" title="{{ d.name }}" style="width:8px;height:8px;border-radius:99px;border:1px solid var(--mut);display:block" style-hover="background:var(--accent);border-color:var(--accent)"></a>
+    </sc-for>
+  </div>
+
+  <main style="position:relative;z-index:10">
+    <section id="ch0" data-ch="0" data-screen-label="CH0 Boot" style="min-height:160vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 24px">
+      <div style="position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;max-width:1100px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.3em;color:var(--accent);animation:riseIn 1s .1s both">// INCOMING TRANSMISSION</div>
+        <h1 style="margin:0;font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(38px,7.5vw,104px);line-height:1.02;letter-spacing:-.01em;animation:riseIn 1s .3s both;text-shadow:0 4px 44px rgba(5,6,10,.95)">MAHMOUD<br><span style="color:transparent;-webkit-text-stroke:1.5px var(--fg)">MOHAMED</span></h1>
+        <p style="margin:0;max-width:560px;font-size:clamp(15px,1.6vw,19px);line-height:1.65;color:var(--mut);animation:riseIn 1s .55s both;text-wrap:pretty">Unity &amp; VR engineer from Cairo. Four years, seven worlds built, four shipped. This is the story — scroll to fly through it.</p>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.28em;color:var(--mut);animation:blink 2.4s 1.5s infinite">▼ SCROLL TO BEGIN</div>
+      </div>
+    </section>
+
+    <section id="ch1" data-ch="1" data-screen-label="CH1 Origin" style="min-height:170vh;position:relative;padding:16vh 6vw">
+      <div style="position:absolute;top:6vh;right:2vw;font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(120px,26vw,380px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(238,240,244,.1);user-select:none">01</div>
+      <div style="max-width:560px;display:flex;flex-direction:column;gap:22px;position:relative">
+        <div data-reveal="" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.28em;color:var(--accent)">CH.01 — 2018 · CAIRO</div>
+        <h2 data-reveal="" style="margin:0;font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(34px,4.6vw,64px);line-height:1.05">ORIGIN</h2>
+        <p data-reveal="" style="margin:0;font-size:18px;line-height:1.7;color:var(--mut);text-wrap:pretty">A computer-science kid at Ain Shams University who couldn't stop making games. While studying graphics, image processing and 3D modeling, I wrote a multiplayer game in raw C++ and SFML — TCP networking and all.</p>
+        <p data-reveal="" style="margin:0;font-size:18px;line-height:1.7;color:var(--mut);text-wrap:pretty">It took <span style="color:var(--fg)">1st place at the Ain Shams &amp; IBM awards</span>. The next year, a Unity board game with Minimax + Alpha-Beta AI took 1st again. By graduation, my animation retargeting system won <span style="color:var(--fg)">Best Graduation Project</span>.</p>
+        <div data-reveal="" style="display:flex;gap:8px;flex-wrap:wrap">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:7px 14px;background:rgba(5,6,10,.6)"><span style="color:var(--accent)">1ST</span> — Best SP Project '19</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:7px 14px;background:rgba(5,6,10,.6)"><span style="color:var(--accent)">1ST</span> — Best Algorithm '20</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:7px 14px;background:rgba(5,6,10,.6)"><span style="color:var(--accent)">BEST</span> — Grad Project '22</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch2" data-ch="2" data-screen-label="CH2 Liftoff" style="min-height:170vh;position:relative;padding:16vh 6vw;display:flex;justify-content:flex-end">
+      <div style="position:absolute;top:6vh;left:2vw;font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(120px,26vw,380px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(238,240,244,.1);user-select:none">02</div>
+      <div style="max-width:560px;display:flex;flex-direction:column;gap:22px;position:relative">
+        <div data-reveal="" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.28em;color:var(--accent)">CH.02 — 2022 · INTERWORKY</div>
+        <h2 data-reveal="" style="margin:0;font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(34px,4.6vw,64px);line-height:1.05">LIFTOFF</h2>
+        <p data-reveal="" style="margin:0;font-size:18px;line-height:1.7;color:var(--mut);text-wrap:pretty">First professional orbit. I built a responsive Pillar UI with DoTween and MetaMask that made the app feel <span style="color:var(--fg)">2× snappier — downloads went up 10×</span>.</p>
+        <p data-reveal="" style="margin:0;font-size:18px;line-height:1.7;color:var(--mut);text-wrap:pretty">Then a procedural animation system that cut animation workload by 60%, and netcode that held <span style="color:var(--fg)">100 concurrent players at 60 FPS</span>. I learned that performance isn't a feature — it's the product.</p>
+        <div data-reveal="" style="display:flex;gap:26px;font-family:'IBM Plex Mono',monospace">
+          <div><div style="font-size:30px;font-weight:500;color:var(--accent)">10×</div><div style="font-size:11px;color:var(--mut);letter-spacing:.1em">DOWNLOADS</div></div>
+          <div><div style="font-size:30px;font-weight:500;color:var(--accent)">−60%</div><div style="font-size:11px;color:var(--mut);letter-spacing:.1em">ANIM WORKLOAD</div></div>
+          <div><div style="font-size:30px;font-weight:500;color:var(--accent)">100</div><div style="font-size:11px;color:var(--mut);letter-spacing:.1em">CCU @ 60FPS</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch3" data-ch="3" data-screen-label="CH3 Deep Space" style="min-height:170vh;position:relative;padding:16vh 6vw">
+      <div style="position:absolute;top:6vh;right:2vw;font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(120px,26vw,380px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(238,240,244,.1);user-select:none">03</div>
+      <div style="max-width:560px;display:flex;flex-direction:column;gap:22px;position:relative">
+        <div data-reveal="" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.28em;color:var(--accent)">CH.03 — 2022–23 · SKYMORE INC</div>
+        <h2 data-reveal="" style="margin:0;font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(34px,4.6vw,64px);line-height:1.05">DEEP SPACE</h2>
+        <p data-reveal="" style="margin:0;font-size:18px;line-height:1.7;color:var(--mut);text-wrap:pretty">Contract work, deep systems. A 10-category RPG inventory. A monster-taming module for <span style="color:var(--fg)">20+ creatures</span> with stats and turn-based logic — fundraised and showcased at LEVEL UY Gamedev Summit.</p>
+        <p data-reveal="" style="margin:0;font-size:18px;line-height:1.7;color:var(--mut);text-wrap:pretty">NPC AI with roaming and combat that cut behavior complaints 30%. And a point-and-click with a layered save system: <span style="color:var(--fg)">save time −40%, serialization cost −90%</span>.</p>
+        <div data-reveal="" style="border-left:2px solid var(--accent);padding:6px 0 6px 20px;font-size:20px;line-height:1.55;color:var(--fg);font-weight:500">Good systems are invisible. Players only feel them when they're missing.</div>
+      </div>
+    </section>
+
+    <section id="ch4" data-ch="4" data-screen-label="CH4 Orbit" style="min-height:190vh;position:relative;padding:16vh 6vw;display:flex;justify-content:flex-end">
+      <div style="position:absolute;top:6vh;left:2vw;font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(120px,26vw,380px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(238,240,244,.1);user-select:none">04</div>
+      <div style="max-width:600px;display:flex;flex-direction:column;gap:22px;position:relative">
+        <div data-reveal="" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.28em;color:var(--accent)">CH.04 — 2023–25 · ATHAR MEDIA</div>
+        <h2 data-reveal="" style="margin:0;font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(34px,4.6vw,64px);line-height:1.05">ORBIT</h2>
+        <p data-reveal="" style="margin:0;font-size:18px;line-height:1.7;color:var(--mut);text-wrap:pretty">VR on Quest 2 is an unforgiving orbit: miss the frame budget and players feel it in their stomach. I profiled URP with PIX, rebuilt the asset pipeline, and wrote tools that automated model prep and perf checks.</p>
+        <p data-reveal="" style="margin:0;font-size:18px;line-height:1.7;color:var(--mut);text-wrap:pretty">Result: <span style="color:var(--fg)">1.5× the asset budget at a locked 72 FPS</span>. Prep time −30%, duplication −70%, live-update deploys −50%. I led 1 developer and 10+ artists through production, and designed 10+ puzzles that lifted engagement 75%.</p>
+        <div data-reveal="" style="position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(5,6,10,.5)">
+          <img src="assets/puzzle-game.png" alt="Shipped puzzle title at Athar" data-para="0.06" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"></img>
+          <div style="position:absolute;bottom:12px;left:12px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;background:rgba(5,6,10,.75);backdrop-filter:blur(8px);border:1px solid var(--line);padding:6px 12px;border-radius:99px">SHIPPED — VR PUZZLE TITLE</div>
+        </div>
+        <div data-reveal="" style="display:flex;gap:26px;font-family:'IBM Plex Mono',monospace;flex-wrap:wrap">
+          <div><div style="font-size:30px;font-weight:500;color:var(--accent)">72</div><div style="font-size:11px;color:var(--mut);letter-spacing:.1em">FPS LOCKED</div></div>
+          <div><div style="font-size:30px;font-weight:500;color:var(--accent)">1.5×</div><div style="font-size:11px;color:var(--mut);letter-spacing:.1em">ASSET BUDGET</div></div>
+          <div><div style="font-size:30px;font-weight:500;color:var(--accent)">−70%</div><div style="font-size:11px;color:var(--mut);letter-spacing:.1em">DUPLICATION</div></div>
+          <div><div style="font-size:30px;font-weight:500;color:var(--accent)">11</div><div style="font-size:11px;color:var(--mut);letter-spacing:.1em">PEOPLE LED</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch5" data-ch="5" data-screen-label="CH5 The Lab" style="min-height:210vh;position:relative;padding:16vh 6vw">
+      <div style="position:absolute;top:6vh;right:2vw;font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(120px,26vw,380px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(238,240,244,.1);user-select:none">05</div>
+      <div style="max-width:640px;display:flex;flex-direction:column;gap:22px;position:relative;margin-bottom:9vh">
+        <div data-reveal="" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.28em;color:var(--accent)">CH.05 — ONGOING · AFTER HOURS</div>
+        <h2 data-reveal="" style="margin:0;font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(34px,4.6vw,64px);line-height:1.05">THE LAB</h2>
+        <p data-reveal="" style="margin:0;font-size:18px;line-height:1.7;color:var(--mut);text-wrap:pretty">Where I go past what the engine gives you. Custom lighting, raymarched fractals, encrypted save architectures — the experiments that keep the day job sharp.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:20px;position:relative">
+        <sc-for list="{{ labCards }}" as="p" hint-placeholder-count="0">
+          <a href="#" data-reveal="" onClick="{{ p.open }}" style="grid-column:{{ p.col }};margin-top:{{ p.mt }};border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(5,6,10,.5);display:block;color:var(--fg);cursor:pointer;transition:border-color .3s" style-hover="border-color:var(--accent)">
+            <sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}">
+              <img src="{{ p.img }}" alt="{{ p.title }}" data-para="{{ p.para }}" style="display:block;width:100%;aspect-ratio:{{ p.ratio }};object-fit:cover"></img>
+            </sc-if>
+            <sc-if value="{{ p.slot }}" hint-placeholder-val="{{ false }}">
+              <div style="aspect-ratio:{{ p.ratio }};position:relative"><image-slot id="{{ p.slot }}" shape="rect" src="{{ p.slotSrc }}" placeholder="{{ p.slotHint }}"></image-slot></div>
+            </sc-if>
+            <div style="padding:18px 20px;display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--accent)">{{ p.tag }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--mut)">OPEN +</div></div>
+              <div style="font-size:14.5px;line-height:1.55;color:var(--mut)">{{ p.teaser }}</div>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+      <div data-reveal="" style="margin-top:70px;display:flex;flex-direction:column;gap:14px;max-width:640px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.28em;color:var(--mut)">FIELD NOTES — WRITING</div>
+        <div style="display:flex;flex-direction:column;border-bottom:1px solid var(--line)">
+          <sc-for list="{{ posts }}" as="p" hint-placeholder-count="8">
+            <a href="{{ p.href }}" style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding:15px 0;color:var(--fg);font-size:16.5px;font-weight:500" style-hover="color:var(--accent)"><span>{{ p.title }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mut);white-space:nowrap">{{ p.date }} ↗</span></a>
+          </sc-for>
+        </div>
+        <a href="https://mahmoudisfloatinginspace.wordpress.com/" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em">FULL ARCHIVE ↗</a>
+      </div>
+    </section>
+
+    <section id="ch6" data-ch="6" data-screen-label="CH6 Transmission" style="min-height:140vh;position:relative;padding:20vh 6vw 0;display:flex;flex-direction:column;justify-content:center">
+      <div style="max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div data-reveal="" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.28em;color:var(--accent)">CH.06 — NOW · OPEN CHANNEL</div>
+          <h2 data-reveal="" style="margin:0;font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(32px,4.2vw,58px);line-height:1.08">SEND A<br>TRANSMISSION</h2>
+          <p data-reveal="" style="margin:0;font-size:17px;line-height:1.7;color:var(--mut);text-wrap:pretty">The next chapter needs a crew. Open to Unity / VR roles and collaborations that care about the frame budget.</p>
+          <div data-reveal="" style="display:flex;flex-direction:column;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:13.5px">
+            <a href="mailto:mahmoudmohamed91282449@gmail.com">mahmoudmohamed91282449@gmail.com</a>
+            <a href="https://www.linkedin.com/in/mahmoudisfloatinginspace/" target="_blank">linkedin/mahmoudisfloatinginspace ↗</a>
+            <a href="https://github.com/shimos12468" target="_blank">github/shimos12468 ↗</a>
+          </div>
+        </div>
+        <form data-reveal="" action="https://formsubmit.co/mahmoudmohamed91282449@gmail.com" method="POST" style="display:flex;flex-direction:column;gap:12px;background:rgba(5,6,10,.55);border:1px solid var(--line);border-radius:18px;padding:26px;backdrop-filter:blur(10px)">
+          <input type="hidden" name="_subject" value="Portfolio transmission"></input>
+          <input type="text" name="name" placeholder="CALLSIGN — your name" required="required" style="background:transparent;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--fg);font-family:'IBM Plex Mono',monospace;outline:none" style-focus="border-color:var(--accent)"></input>
+          <input type="email" name="email" placeholder="FREQUENCY — your email" required="required" style="background:transparent;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--fg);font-family:'IBM Plex Mono',monospace;outline:none" style-focus="border-color:var(--accent)"></input>
+          <textarea name="message" placeholder="MESSAGE — what are we building?" required="required" rows="5" style="background:transparent;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--fg);font-family:'IBM Plex Mono',monospace;outline:none;resize:vertical" style-focus="border-color:var(--accent)"></textarea>
+          <button type="submit" style="background:var(--accent);color:var(--acc-ink);border:none;padding:14px 24px;border-radius:99px;font-weight:600;font-size:14px;cursor:pointer;font-family:'IBM Plex Mono',monospace;letter-spacing:.08em" style-hover="transform:translateY(-2px)">TRANSMIT ▸</button>
+        </form>
+      </div>
+      <div style="margin-top:16vh;border-top:1px solid var(--line);padding:22px 0;display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--mut)">
+        <span>© 2026 MAHMOUD MOHAMED</span>
+        <span>MFS-01 // TRANSMISSION ENDS — SIGNAL STAYS</span>
+      </div>
+    </section>
+    <sc-if value="{{ labOpen }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closeLab }}" style="position:fixed;inset:0;z-index:90;background:rgba(3,4,8,.82);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:4vh 4vw">
+        <div onClick="{{ stopProp }}" style="width:min(860px,100%);max-height:92vh;overflow:auto;background:#0b0d12;border:1px solid var(--line);border-radius:22px;position:relative">
+          <button onClick="{{ closeLab }}" title="Close" style="position:absolute;top:16px;right:16px;z-index:2;width:38px;height:38px;border-radius:99px;border:1px solid var(--line);background:rgba(5,6,10,.7);backdrop-filter:blur(8px);color:var(--fg);cursor:pointer;font-size:16px;display:grid;place-items:center">✕</button>
+          <sc-if value="{{ labVideo }}" hint-placeholder-val="{{ false }}">
+            <div style="position:relative;aspect-ratio:16/9;background:#05060a"><iframe src="{{ labVideo }}" title="{{ labTitle }}" allowfullscreen="allowfullscreen" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+          </sc-if>
+          <sc-if value="{{ labImg }}" hint-placeholder-val="{{ false }}">
+            <img src="{{ labImg }}" alt="{{ labTitle }}" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"></img>
+          </sc-if>
+          <div style="padding:30px 34px 34px;display:flex;flex-direction:column;gap:16px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--accent)">{{ labTag }}</div>
+            <h3 style="margin:0;font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.01em;font-size:clamp(24px,3vw,34px);line-height:1.1">{{ labTitle }}</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <sc-for list="{{ labTech }}" as="t" hint-placeholder-count="5">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--fg);background:rgba(238,240,244,.04)">{{ t }}</span>
+              </sc-for>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <sc-for list="{{ labDesc }}" as="d" hint-placeholder-count="2">
+                <p style="margin:0;font-size:16px;line-height:1.7;color:var(--mut);text-wrap:pretty">{{ d }}</p>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
+              <sc-if value="{{ labYt }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ labYt }}" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;border:1px solid var(--line);border-radius:99px;padding:10px 18px;color:var(--fg)" style-hover="border-color:var(--accent);color:var(--accent)">WATCH ON YOUTUBE ↗</a>
+              </sc-if>
+              <sc-if value="{{ labBlog }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ labBlog }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;background:var(--accent);color:var(--acc-ink);border-radius:99px;padding:10px 18px;font-weight:600">READ THE FIELD NOTE →</a>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;: {&quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#ffb057&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;#ffb057&quot;, &quot;#7dd3fc&quot;, &quot;#a3e635&quot;, &quot;#f0abfc&quot;]}, &quot;motion&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Behavior&quot;}}">
+class Component extends DCLogic {
+  state = { lab: null };
+  labProjects = [
+    { slug: 'lighting', col: '1/span 7', mt: '0px', ratio: '16/9', para: '0.05', img: 'assets/lighting-lions.png?v=2', slot: false, slotHint: '',
+      tag: 'CUSTOM LIGHTING MODEL', title: 'Custom Lighting Model', videoId: 'mzME5YG6gyE', blog: 'custom-lighting',
+      teaser: 'Modular HLSL: baking, Forward+, toon, SSAO, fog, adaptive probes — 20% faster than Unity\'s default.',
+      tech: ['HLSL', 'Custom SRP Lighting', 'Forward+', 'Toon / PBR', 'SSAO', 'Baked GI'],
+      desc: ['A modular lighting system built from scratch: Lambert diffuse, Blinn-Phong specular, normal mapping, metalness with Fresnel, and ambient sampled from the skybox.',
+        'Extended to production features — baked GI, multiple lights, SSAO, fog and shadows. It swaps between toon, pixel and PBR-style shading on one foundation, and benchmarks measurably faster than Unity\'s default lit material.'] },
+    { slug: 'raymarching', col: '8/span 5', mt: '60px', ratio: '4/3', para: '0.09', img: 'assets/raymarching.png', slot: false, slotHint: '',
+      tag: 'RAYMARCHING — UNITY 6', title: 'Raymarching in Unity 6', videoId: 'lSTmiWU9XKE', blog: 'raymarching',
+      teaser: 'A fractal camera as a custom shader pass. Pure SDF exploration.',
+      tech: ['HLSL', 'SDF / Sphere Tracing', 'OnRenderImage', 'Custom Render Pass'],
+      desc: ['Recreating the camera frustum and casting rays per-pixel into signed distance fields — sphere tracing steps by the distance to the nearest surface, so rays skip empty space and converge fast.',
+        'Hits are shaded with normals derived from the field and a CPU-fed light direction: a fully raymarched image composited before the frame reaches the screen.'] },
+    { slug: 'edgegap', col: '1/span 5', mt: '-20px', ratio: '4/3', para: '', img: false, slot: 'lab-edgegap', slotSrc: 'https://img.youtube.com/vi/9fPaXiVTm-M/maxresdefault.jpg', slotHint: 'Drop a frame from your Edgegap demo video',
+      tag: 'MULTIPLAYER — EDGEGAP', title: 'Dedicated-Server Multiplayer with Edgegap', videoId: '9fPaXiVTm-M', blog: null,
+      teaser: 'Server-authoritative multiplayer on dedicated servers — Docker workflows, BrainCloud backend, cloud deployment via Edgegap.',
+      tech: ['Netcode for GameObjects', 'Dedicated Servers', 'Server-Authoritative', 'Docker', 'Edgegap', 'BrainCloud', 'Unity Lobby'],
+      desc: ['A dedicated-server architecture with a strong focus on server-authoritative gameplay: networking powered by Netcode for GameObjects with an emphasis on synchronization, scalability and multiplayer stability.',
+        'BrainCloud handles backend services, Unity Lobby Services drive matchmaking and session management. Servers are containerized with Docker for local hosting and testing, then the same workflow extends to cloud deployment through Edgegap — a production-style deployment pipeline inside Unity.'] },
+    { slug: 'sentis', col: '6/span 7', mt: '40px', ratio: '16/9', para: '', img: false, slot: 'lab-sentis', slotSrc: 'https://img.youtube.com/vi/7IbzG3v22qk/maxresdefault.jpg', slotHint: 'Drop a frame from your Sentis demo video',
+      tag: 'AI — UNITY SENTIS', title: 'Real-time AI Pose Estimation', videoId: '7IbzG3v22qk', blog: null,
+      teaser: 'BlazePose in Unity 6 driving a character rig live from a webcam — 33 landmarks, no cloud round-trip.',
+      tech: ['Unity 6', 'Unity Sentis 2.6.1', 'BlazePose — 33 landmarks', 'Two-Bone IK', 'Multi-Parent Constraints', 'C#'],
+      desc: ['A BlazePose model integrated into Unity 6 through Sentis (the Unity Inference Engine), detecting 33 body landmarks from a live webcam feed in real time.',
+        'The landmarks drive a character rig directly via Two-Bone IK and Multi-Parent Constraints — responsive, AI-driven gameplay with inference running entirely inside the engine.'] },
+    { slug: 'customizer', col: '1/span 7', mt: '20px', ratio: '16/9', para: '0.06', img: 'assets/character-customizer.png', slot: false, slotHint: '',
+      tag: 'CHARACTER CUSTOMIZER', title: 'Character Customizer', videoId: 'EWM0LPx_Zz0', blog: 'avatar-customizer',
+      teaser: '1M+ avatar combinations, AES-encrypted saves, +15% retrieval speed.',
+      tech: ['ScriptableObjects', 'AES-encrypted JSON', 'Builder Pattern', 'Decorator Pattern', 'NOVA.UI'],
+      desc: ['A Core-Engine-style avatar customizer rebuilt end to end: seven clothing categories plus color, body and animation options — over a million unique combinations.',
+        'Avatar data lives in ScriptableObjects serialized to AES-encrypted JSON, with grayscale base maps for clean color variation. Save/load presets included, on PC and Android.'] },
+    { slug: 'octrees', col: '8/span 5', mt: '80px', ratio: '4/3', para: '0.08', img: 'assets/octree-wireframe.png?v=2', slot: false, slotHint: '',
+      tag: 'OCTREE SPATIAL PARTITIONING', title: 'Octree Spatial Partitioning', videoId: 'm9V2RqaTDkw', blog: 'octrees',
+      teaser: 'Hierarchical space subdivision for fast scene queries — the backbone of AI sensing and physics culling.',
+      tech: ['Octrees', 'Spatial Partitioning', 'A* Pathfinding', 'Graph Structures'],
+      desc: ['Recursive space subdivision that turns 10,000 distance checks into ~50: each node either stores objects or splits into eight children.',
+        'Empty leaves become pathfinding nodes, so A* searches the octree graph instead of raw 3D space — volumetric pathfinding that actually scales.'] },
+    { slug: 'builder', col: '1/span 5', mt: '40px', ratio: '4/3', para: '0.08', img: 'assets/environment-builder.png', slot: false, slotHint: '',
+      tag: 'DYNAMIC ENVIRONMENT BUILDER', title: 'Dynamic Environment Builder', videoId: 'eRQyTjczecs', blog: 'environment-builder',
+      teaser: 'Sims-style building with real-time NavMesh baking on Android & PC — load times −15%.',
+      tech: ['Grid Systems', 'Runtime NavMesh', 'ScriptableObjects', 'Quadtree', 'DoTween'],
+      desc: ['A Sims-style building tool: raycast placement snapped to a grid, rotation-aware colliders, and validation against a live placement table.',
+        'NavMeshObstacle-driven dynamic baking keeps every space walkable as you build — load times down 15% across Android and PC.'] },
+    { slug: 'marching', col: '6/span 7', mt: '-20px', ratio: '16/9', para: '0.05', img: 'assets/light-probes.png', slot: false, slotHint: '',
+      tag: 'MARCHING SQUARES', title: 'Marching Squares', videoId: 'Nez6-gtt_20', blog: 'marching-squares',
+      teaser: 'Isosurface extraction over a scalar field — contour tracing for procedural terrain and destructible maps.',
+      tech: ['Marching Squares', '3D Perlin Noise', 'Procedural Generation', 'LineRenderer'],
+      desc: ['A scalar field from 3D Perlin noise, resolved into structured boundaries through the classic 16-case marching squares lookup.',
+        'The foundation for caves, terrain and destructible maps — and the 2D groundwork for Marching Cubes.'] }
+  ];
+  closeLab = (e) => { if (e) e.preventDefault(); document.body.style.overflow = ''; this.setState({ lab: null }); };
+  canvasHost = React.createRef(); fpsRef = React.createRef(); chRef = React.createRef(); pctRef = React.createRef(); barRef = React.createRef();
+  componentDidMount() {
+    document.body.style.setProperty('--accent', this.props.accent ?? '#ffb057');
+    this.initReveal();
+    if (this.props.motion ?? true) this.initWorld();
+    this.onKey = (e) => { if (e.key === 'Escape') this.closeLab(); };
+    addEventListener('keydown', this.onKey);
+  }
+  componentDidUpdate() { document.body.style.setProperty('--accent', this.props.accent ?? '#ffb057'); }
+  componentWillUnmount() { this.dead = true; cancelAnimationFrame(this.raf); if (this.ro) this.ro.disconnect(); }
+  initReveal() {
+    const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'none'; io.unobserve(e.target); } }), { threshold: 0.15 });
+    document.querySelectorAll('[data-reveal]').forEach(el => {
+      if (el.getBoundingClientRect().top > innerHeight) {
+        el.style.opacity = '0'; el.style.transform = 'translateY(34px)';
+        el.style.transition = 'opacity .9s cubic-bezier(.2,.6,.2,1), transform .9s cubic-bezier(.2,.6,.2,1)';
+        io.observe(el);
+      }
+    });
+  }
+  async initWorld() {
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+    const host = this.canvasHost.current; if (!host || this.dead) return;
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 120); cam.position.set(0, 0.2, 9);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
+    host.appendChild(renderer.domElement);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+    const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(4, 6, 5); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xffb057, 1.4); rim.position.set(-6, -2, -4); scene.add(rim);
+    const neb = new THREE.PointLight(0x3fb8af, 30, 40); neb.position.set(-5, 3, -6); scene.add(neb);
+    // astronaut
+    const white = new THREE.MeshStandardMaterial({ color: 0xe8eaee, roughness: 0.55, metalness: 0.05 });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x14161d, roughness: 0.2, metalness: 0.4 });
+    const acc = new THREE.MeshStandardMaterial({ color: 0xffb057, roughness: 0.4, metalness: 0.2 });
+    const g = new THREE.Group();
+    const add = (geo, mat, x, y, z, rx = 0, rz = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, 0, rz); g.add(m); return m; };
+    add(new THREE.CapsuleGeometry(0.62, 0.7, 8, 24), white, 0, -0.15, 0);
+    add(new THREE.SphereGeometry(0.55, 32, 32), white, 0, 0.95, 0);
+    const visor = add(new THREE.SphereGeometry(0.42, 32, 32), dark, 0, 0.97, 0.24); visor.scale.set(1, 0.82, 0.62);
+    add(new THREE.BoxGeometry(0.85, 1.0, 0.42), white, 0, 0.05, -0.55);
+    add(new THREE.BoxGeometry(0.34, 0.2, 0.06), acc, 0, 0.25, 0.62);
+    add(new THREE.CapsuleGeometry(0.17, 0.75, 6, 16), white, -0.82, 0.05, 0, 0, 0.55);
+    add(new THREE.CapsuleGeometry(0.17, 0.75, 6, 16), white, 0.82, 0.15, 0, 0, -0.9);
+    add(new THREE.CapsuleGeometry(0.19, 0.8, 6, 16), white, -0.3, -1.25, 0, 0, 0.18);
+    add(new THREE.CapsuleGeometry(0.19, 0.8, 6, 16), white, 0.34, -1.15, 0.1, -0.3, -0.25);
+    add(new THREE.SphereGeometry(0.13, 16, 16), acc, 0.62, 0.62, 0.42);
+    scene.add(g);
+    // planet (chapter 4)
+    const planet = new THREE.Mesh(new THREE.SphereGeometry(3.2, 48, 48), new THREE.MeshStandardMaterial({ color: 0x2b3a52, roughness: 0.9, metalness: 0 }));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(4.4, 0.06, 8, 80), new THREE.MeshBasicMaterial({ color: 0xffb057, transparent: true, opacity: 0.5 }));
+    ring.rotation.x = Math.PI / 2.4; planet.add(ring);
+    planet.position.set(5.2, -4.5, -6); planet.scale.setScalar(0.001); scene.add(planet);
+    // stars: two layers
+    const mkStars = (n, size, spread, op) => {
+      const geo = new THREE.BufferGeometry(); const a = new Float32Array(n * 3);
+      for (let i = 0; i < n * 3; i++) a[i] = (Math.random() - 0.5) * spread;
+      geo.setAttribute('position', new THREE.BufferAttribute(a, 3));
+      const p = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0x9aa0ab, size, transparent: true, opacity: op }));
+      scene.add(p); return p;
+    };
+    const stars1 = mkStars(900, 0.035, 30, 0.85), stars2 = mkStars(500, 0.06, 44, 0.45);
+    // pose track per chapter
+    const poses = [
+      { x: 2.6,  y: 0.5,  s: 1.0,  ry: -0.3 },
+      { x: 2.7,  y: 0,    s: 0.95, ry: -0.5 },
+      { x: -2.7, y: 0.1,  s: 0.9,  ry: 0.6 },
+      { x: 2.7,  y: 0.2,  s: 0.75, ry: 2.7 },
+      { x: -2.6, y: 0.6,  s: 0.7,  ry: 0.3 },
+      { x: 0,    y: 2.0,  s: 0.55, ry: 0 },
+      { x: 0,    y: -1.4, s: 0.7,  ry: 0 }
+    ];
+    const nebCols = ['#3fb8af', '#3fb8af', '#ffb057', '#8b6cf0', '#4fa86b', '#e3655b', '#ffb057'].map(c => new THREE.Color(c));
+    const chNames = ['BOOT', 'ORIGIN', 'LIFTOFF', 'DEEP SPACE', 'ORBIT', 'THE LAB', 'TRANSMISSION'];
+    const sections = Array.from(document.querySelectorAll('[data-ch]'));
+    const paraEls = Array.from(document.querySelectorAll('[data-para]'));
+    const size = () => { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    size(); this.ro = new ResizeObserver(size); this.ro.observe(host);
+    let mx = 0, my = 0;
+    addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const smooth = t => t * t * (3 - 2 * t);
+    let cx = 0, cy = -0.1, cs = 1.2, cry = 0, lastF = performance.now(), fpsAcc = 0, fpsN = 0, fpsAt = 0;
+    const narrow = () => innerWidth < 900;
+    const t0 = performance.now();
+    const loop = () => {
+      if (this.dead) return;
+      const now = performance.now(), t = (now - t0) / 1000;
+      // fps
+      const dt = now - lastF; lastF = now; fpsAcc += dt; fpsN++;
+      if (now - fpsAt > 400 && this.fpsRef.current) { if (fpsAcc > 0 && fpsN > 0) this.fpsRef.current.textContent = Math.min(999, Math.round(1000 / (fpsAcc / fpsN))) + ' FPS'; fpsAcc = 0; fpsN = 0; fpsAt = now; }
+      // scroll → chapter float C
+      const sy = scrollY, dh = document.documentElement.scrollHeight - innerHeight;
+      const P = dh > 0 ? sy / dh : 0;
+      let C = 0;
+      for (let i = 0; i < sections.length; i++) {
+        const top = sections[i].offsetTop - innerHeight * 0.5, next = (sections[i + 1] ? sections[i + 1].offsetTop : document.documentElement.scrollHeight) - innerHeight * 0.5;
+        if (sy >= top && sy < next) { C = i + smooth(Math.min(1, Math.max(0, (sy - top) / (next - top)))); break; }
+        if (sy >= next) C = i + 1;
+      }
+      C = Math.min(C, poses.length - 1);
+      const i0 = Math.floor(C), i1 = Math.min(i0 + 1, poses.length - 1), ft = C - i0;
+      const p0 = poses[i0], p1 = poses[i1];
+      const tx = narrow() ? lerp(p0.x, p1.x, ft) * 0.25 : lerp(p0.x, p1.x, ft);
+      const ty = lerp(p0.y, p1.y, ft), ts = lerp(p0.s, p1.s, ft) * (narrow() ? 0.72 : 1), tr = lerp(p0.ry, p1.ry, ft);
+      cx = lerp(cx, tx, 0.06); cy = lerp(cy, ty, 0.06); cs = lerp(cs, ts, 0.06); cry = lerp(cry, tr, 0.06);
+      g.position.set(cx, cy + Math.sin(t * 0.7) * 0.16, 0);
+      g.scale.setScalar(cs);
+      g.rotation.set(my * 0.25 + Math.sin(t * 0.35) * 0.06, cry + Math.sin(t * 0.22) * 0.3 + mx * 0.5, 0.18);
+      // planet appears around ch4
+      const pv = Math.max(0.001, 1 - Math.min(1, Math.abs(C - 4.25) / 1.1));
+      planet.scale.setScalar(pv); planet.rotation.y = t * 0.05;
+      // nebula color lerp
+      const c0 = nebCols[i0], c1 = nebCols[i1]; neb.color.copy(c0).lerp(c1, ft);
+      stars1.rotation.y = t * 0.008; stars1.rotation.x = C * 0.06; stars2.rotation.y = -t * 0.005; stars2.rotation.x = C * 0.03;
+      // HUD
+      if (this.pctRef.current) this.pctRef.current.textContent = 'SCROLL ' + String(Math.round(P * 100)).padStart(3, '0') + '%';
+      if (this.barRef.current) this.barRef.current.style.width = (P * 100) + '%';
+      if (this.chRef.current) { const ci = Math.min(Math.round(C), 6); this.chRef.current.textContent = 'CH.0' + ci + ' — ' + chNames[ci]; }
+      // parallax cards
+      for (const el of paraEls) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight) el.style.transform = 'translateY(' + ((r.top + r.height / 2 - innerHeight / 2) * -parseFloat(el.dataset.para)) + 'px) scale(1.12)';
+      }
+      renderer.render(scene, cam);
+      this.raf = requestAnimationFrame(loop);
+    };
+    loop();
+  }
+  renderVals() {
+    const open = this.labProjects.find(p => p.slug === this.state.lab);
+    return {
+      labCards: this.labProjects.map(p => ({ ...p, open: (e) => { e.preventDefault(); document.body.style.overflow = 'hidden'; this.setState({ lab: p.slug }); } })),
+      labOpen: !!open, closeLab: this.closeLab, stopProp: (e) => e.stopPropagation(),
+      labTitle: open ? open.title : '', labTag: open ? open.tag : '',
+      labTech: open ? open.tech : [], labDesc: open ? open.desc : [],
+      labVideo: open && open.videoId ? 'https://www.youtube.com/embed/' + open.videoId : false,
+      labImg: open && !open.videoId && open.img ? open.img : false,
+      labYt: open && open.videoId ? 'https://www.youtube.com/watch?v=' + open.videoId : false,
+      labBlog: open && open.blog ? 'blog.html#' + open.blog : false,
+      canvasHost: this.canvasHost, fpsRef: this.fpsRef, chRef: this.chRef, pctRef: this.pctRef, barRef: this.barRef,
+      posts: [
+        { href: 'blog.html#custom-lighting', title: 'Custom Lighting Module in Unity', date: 'SEP 08' },
+        { href: 'blog.html#octrees', title: 'Octrees: Organizing 3D Space for Faster Searches and Pathfinding', date: 'SEP 06' },
+        { href: 'blog.html#marching-squares', title: 'Marching Squares: From Noise to Boundaries', date: 'SEP 05' },
+        { href: 'blog.html#avatar-customizer', title: 'Avatar Customizer', date: 'SEP 05' },
+        { href: 'blog.html#environment-builder', title: 'Sims-Like Environment Builder', date: 'AUG 29' },
+        { href: 'blog.html#raymarching', title: 'Raymarching in Unity: Camera Frustum, Sphere Tracing & Shading', date: 'AUG 29' },
+        { href: 'blog.html#production-lessons', title: 'Building a Medium-Scope Game: Lessons in Optimization, Pipelines & Production', date: 'AUG 29' }
+      ],
+      dots: [
+        { href: '#ch0', name: 'Boot' }, { href: '#ch1', name: 'Origin' }, { href: '#ch2', name: 'Liftoff' },
+        { href: '#ch3', name: 'Deep Space' }, { href: '#ch4', name: 'Orbit' }, { href: '#ch5', name: 'The Lab' }, { href: '#ch6', name: 'Transmission' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
